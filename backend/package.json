@@ -1,0 +1,41 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "Backend API with Fastify and TypeScript",
+  "main": "dist/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "seed": "echo '⚠️  Use a rota de API: curl -X POST http://localhost:3000/api/seed' && echo 'Ou inicie o servidor primeiro: pnpm dev'",
+    "seed:api": "curl -X POST http://localhost:3000/api/seed"
+  },
+  "prisma": {
+    "seed": "echo 'Use a rota de API em vez disso'"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fastify/cors": "^11.1.0",
+    "@fastify/jwt": "^10.0.0",
+    "@fastify/multipart": "^9.3.0",
+    "@prisma/adapter-pg": "^7.1.0",
+    "@prisma/client": "^7.1.0",
+    "@types/pg": "^8.15.6",
+    "@types/qrcode": "^1.5.6",
+    "bcryptjs": "^3.0.3",
+    "fastify": "^5.1.0",
+    "pg": "^8.16.3",
+    "prisma": "^7.1.0",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^3.0.0",
+    "@types/node": "^24.10.1",
+    "dotenv": "^17.2.3",
+    "tsx": "^4.19.2",
+    "typescript": "^5.9.3"
+  }
+}
