@@ -137,8 +137,24 @@ export async function seedRoutes(fastify: FastifyInstance) {
         data: qrCodesData,
       });
 
+      // Criar alunos de exemplo
+      const students = [];
+      for (let i = 1; i <= 30; i++) {
+        const matriculaNumber = i.toString().padStart(2, "0");
+        students.push({
+          matricula: `202210340100${matriculaNumber}`,
+          name: `Aluno ${matriculaNumber}`,
+          turma: i <= 10 ? "Turma A" : i <= 20 ? "Turma B" : "Turma C",
+        });
+      }
+
+      await prisma.student.createMany({
+        data: students,
+      });
+
       const totalUsers = await prisma.user.count();
       const totalQRCodes = await prisma.qRCode.count();
+      const totalStudents = await prisma.student.count();
 
       return {
         success: true,
@@ -146,6 +162,7 @@ export async function seedRoutes(fastify: FastifyInstance) {
         stats: {
           totalUsers,
           totalQRCodes,
+          totalStudents,
         },
         credentials: {
           user1: {

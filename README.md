@@ -23,30 +23,28 @@ docker-compose up -d
 ```bash
 cd backend
 pnpm install
-```
-
-O arquivo `.env` já está configurado com a conexão do PostgreSQL.
-
-3. **Execute as migrations:**
-
-```bash
-cd backend
 npx prisma migrate dev
 npx prisma generate
 ```
 
-4. **Inicie o backend:**
+3. **Inicie o backend:**
 
 ```bash
 cd backend
 pnpm dev
 ```
 
-5. **Inicie o frontend:**
+4. **Configure o frontend:**
 
 ```bash
 cd frontend
 pnpm install
+```
+
+5. **Inicie o frontend:**
+
+```bash
+cd frontend
 pnpm dev
 ```
 
@@ -54,25 +52,98 @@ pnpm dev
 
 Para popular o banco com dados de teste:
 
-1. Com o servidor rodando: `curl -X POST http://localhost:3000/api/seed`
+1. Com o servidor backend rodando, execute:
 
-Ou use: `cd backend && pnpm seed:api`
+```bash
+curl -X POST http://localhost:3000/api/seed
+```
+
+Ou use o comando rápido:
+
+```bash
+cd backend && pnpm seed:api
+```
+
+### 👤 Credenciais de Teste
+
+- **Email:** professor@example.com | **Senha:** 123456
+- **Email:** professora@example.com | **Senha:** 123456
 
 ## 🐳 Docker
 
-O PostgreSQL roda em um container Docker. Para gerenciar:
+O PostgreSQL roda em um container Docker:
 
-- Iniciar: `docker-compose up -d`
-- Parar: `docker-compose down`
-- Ver logs: `docker-compose logs -f postgres`
-- Remover volumes: `docker-compose down -v`
+```bash
+# Iniciar
+docker-compose up -d
+
+# Parar
+docker-compose down
+
+# Ver logs
+docker-compose logs -f postgres
+
+# Resetar (apaga todos os dados)
+docker-compose down -v
+```
+
+## 📋 Sistema de Presença
+
+Quando um professor gera um QR Code, ele contém uma URL para registro de presença:
+
+- Alunos escaneiam o QR Code
+- São direcionados para `/presenca/{id}`
+- Preenchem a matrícula (formato: `202210340100XX`)
+- Sistema valida e registra presença automaticamente
+
+**Veja:** [ATTENDANCE_README.md](ATTENDANCE_README.md) para detalhes completos
 
 ## 📁 Estrutura
 
 ```
 qrcode-presence/
 ├── backend/          # API Fastify + Prisma + PostgreSQL
+│   ├── src/
+│   │   ├── lib/      # Configurações (Prisma)
+│   │   ├── routes/   # Rotas da API
+│   │   └── index.ts  # Entrada
+│   └── prisma/       # Schema e migrations
 ├── frontend/         # React + Vite + TailwindCSS + shadcn/ui
-└── docker-compose.yml # PostgreSQL container
+│   └── src/
+│       ├── components/  # Componentes React
+│       └── lib/         # Utilitários
+└── docker-compose.yml   # PostgreSQL
 ```
 
+## 🔧 URLs
+
+- **Backend API:** http://localhost:3000
+- **Frontend:** http://localhost:5173
+- **PostgreSQL:** localhost:5432
+
+## 📦 Tecnologias
+
+### Backend
+
+- Fastify
+- Prisma 7 (PostgreSQL)
+- JWT Authentication
+- bcryptjs
+- QR Code generation
+
+### Frontend
+
+- React + TypeScript
+- Vite
+- TailwindCSS
+- shadcn/ui
+- React Router
+- Recharts (analytics)
+
+## 🔐 Autenticação
+
+A API usa JWT para autenticação. Rotas protegidas requerem o header:
+
+```
+Authorization: Bearer <token>
+```

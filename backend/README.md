@@ -47,9 +47,15 @@ O servidor estará disponível em `http://localhost:3000`
 
 Para popular o banco com dados de teste:
 
-1. Com o servidor rodando: `curl -X POST http://localhost:3000/api/seed`
+1. Inicie o servidor: `pnpm dev`
+2. Em outro terminal, execute: `curl -X POST http://localhost:3000/api/seed`
 
-Ou use: `cd backend && pnpm seed:api`
+Ou use o atalho: `pnpm seed:api`
+
+### Usuários criados no seed:
+
+- **Email:** professor@example.com | **Senha:** 123456
+- **Email:** professora@example.com | **Senha:** 123456
 
 ## 🐳 Docker
 
@@ -92,4 +98,3 @@ DATABASE_URL="postgresql://postgres:postgres@localhost:5432/qrcode_presence?sche
 - `pnpm build` - Compila o TypeScript
 - `pnpm start` - Inicia o servidor compilado
 - `pnpm seed:api` - Executa o seed via API (requer servidor rodando)
-

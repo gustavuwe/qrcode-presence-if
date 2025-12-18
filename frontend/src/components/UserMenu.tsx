@@ -34,7 +34,9 @@ export function UserMenu() {
 
   const handleLogout = () => {
     removeToken();
-    navigate("/");
+    navigate("/signin", { replace: true });
+    // Força um refresh para limpar qualquer estado em memória e garantir volta para o login
+    window.location.reload();
   };
 
   const getInitials = (name: string) => {
@@ -68,7 +70,7 @@ export function UserMenu() {
           </div>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
-        <DropdownMenuItem onClick={() => navigate("/settings")}>
+        <DropdownMenuItem onClick={() => navigate("/profile")}>
           <User className="mr-2 h-4 w-4" />
           <span>Perfil</span>
         </DropdownMenuItem>

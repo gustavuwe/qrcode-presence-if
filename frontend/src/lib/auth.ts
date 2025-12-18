@@ -64,14 +64,15 @@ export async function getCurrentUser(token: string): Promise<User> {
 }
 
 export function saveToken(token: string) {
-  localStorage.setItem('auth_token', token);
+  localStorage.setItem('token', token);
 }
 
 export function getToken(): string | null {
-  return localStorage.getItem('auth_token');
+  if (typeof window === 'undefined') return null;
+  return localStorage.getItem('token');
 }
 
 export function removeToken() {
-  localStorage.removeItem('auth_token');
+  localStorage.removeItem('token');
 }
 

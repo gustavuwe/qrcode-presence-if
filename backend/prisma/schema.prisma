@@ -23,17 +23,49 @@ model User {
 }
 
 model QRCode {
-  id              String   @id @default(cuid())
+  id              String       @id @default(cuid())
   turma           String
   quantidadeAulas Int
   descricaoAulas  String
   data            DateTime
   qrCodeData      String
-  createdAt       DateTime @default(now())
+  createdAt       DateTime     @default(now())
+  expiresAt       DateTime?
   
   userId          String
-  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user            User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  attendances     Attendance[]
   
   @@index([userId])
   @@index([data])
+  @@index([turma])
+}
+
+model Student {
+  id          String       @id @default(cuid())
+  matricula   String       @unique
+  name        String
+  turma       String
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  
+  attendances Attendance[]
+  
+  @@index([turma])
+  @@index([matricula])
+}
+
+model Attendance {
+  id          String   @id @default(cuid())
+  registeredAt DateTime @default(now())
+  
+  studentId   String
+  student     Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  
+  qrCodeId    String
+  qrCode      QRCode   @relation(fields: [qrCodeId], references: [id], onDelete: Cascade)
+  
+  @@unique([studentId, qrCodeId])
+  @@index([qrCodeId])
+  @@index([studentId])
 }

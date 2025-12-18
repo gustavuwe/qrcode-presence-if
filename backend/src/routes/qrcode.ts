@@ -28,13 +28,27 @@ export async function qrcodeRoutes(fastify: FastifyInstance) {
           });
         }
 
-        // Create QR code data object
-        const qrCodeData = JSON.stringify({
-          turma,
-          quantidadeAulas,
-          descricaoAulas,
-          data,
-          timestamp: new Date().toISOString(),
+        // Save to database first to get the ID
+        const qrCode = await prisma.qRCode.create({
+          data: {
+            turma,
+            quantidadeAulas,
+            descricaoAulas,
+            data: new Date(data),
+            qrCodeData: "", // Temporary, will update
+            userId,
+            expiresAt: new Date(new Date(data).getTime() + 24 * 60 * 60 * 1000), // Expires 24h after class date
+          },
+        });
+
+        // Create QR code URL pointing to attendance page
+        const attendanceUrl = `${process.env.FRONTEND_URL || "http://localhost:5173"}/presenca/${qrCode.id}`;
+        const qrCodeData = attendanceUrl;
+
+        // Update QR code with the URL
+        await prisma.qRCode.update({
+          where: { id: qrCode.id },
+          data: { qrCodeData },
         });
 
         // Generate QR code as data URL
@@ -43,18 +57,6 @@ export async function qrcodeRoutes(fastify: FastifyInstance) {
           type: "image/png",
           margin: 1,
           width: 512,
-        });
-
-        // Save to database
-        const qrCode = await prisma.qRCode.create({
-          data: {
-            turma,
-            quantidadeAulas,
-            descricaoAulas,
-            data: new Date(data),
-            qrCodeData,
-            userId,
-          },
         });
 
         return {

@@ -51,7 +51,7 @@ export function GenerateQRCodeDialog({
     setIsLoading(true)
 
     try {
-      const token = localStorage.getItem("auth_token");
+      const token = localStorage.getItem("token");
       const response = await fetch("http://localhost:3000/api/qrcode/generate", {
         method: "POST",
         headers: {
@@ -71,6 +71,7 @@ export function GenerateQRCodeDialog({
       }
 
       const result = await response.json()
+      // Usar a URL do QR Code (qrCodeData) como valor, que é o link que o aluno irá acessar
       onQRCodeGenerated(result.qrCodeData)
       
       // Reset form
@@ -104,10 +105,10 @@ export function GenerateQRCodeDialog({
                   <SelectValue placeholder="Selecione uma turma" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="turma1">Turma A</SelectItem>
-                  <SelectItem value="turma2">Turma B</SelectItem>
-                  <SelectItem value="turma3">Turma C</SelectItem>
-                  <SelectItem value="turma4">Turma D</SelectItem>
+                  <SelectItem value="Turma A">Turma A</SelectItem>
+                  <SelectItem value="Turma B">Turma B</SelectItem>
+                  <SelectItem value="Turma C">Turma C</SelectItem>
+                  <SelectItem value="Turma D">Turma D</SelectItem>
                 </SelectContent>
               </Select>
             </div>

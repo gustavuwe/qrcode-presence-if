@@ -4,6 +4,7 @@ import jwt from "@fastify/jwt";
 import { authRoutes } from "./routes/auth";
 import { qrcodeRoutes } from "./routes/qrcode";
 import { seedRoutes } from "./routes/seed";
+import { attendanceRoutes } from "./routes/attendance";
 
 const fastify = Fastify({
   logger: true,
@@ -33,6 +34,7 @@ fastify.decorate("authenticate", async function (request: any, reply: any) {
 fastify.register(authRoutes);
 fastify.register(qrcodeRoutes);
 fastify.register(seedRoutes);
+fastify.register(attendanceRoutes);
 
 // Declare a route
 fastify.get("/", async (request, reply) => {

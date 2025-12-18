@@ -9,7 +9,8 @@
     "build": "tsc",
     "start": "node dist/index.js",
     "seed": "echo '⚠️  Use a rota de API: curl -X POST http://localhost:3000/api/seed' && echo 'Ou inicie o servidor primeiro: pnpm dev'",
-    "seed:api": "curl -X POST http://localhost:3000/api/seed"
+    "seed:api": "curl -X POST http://localhost:3000/api/seed",
+    "db:reset": "npx prisma migrate reset --force && curl -X POST http://localhost:3000/api/seed"
   },
   "prisma": {
     "seed": "echo 'Use a rota de API em vez disso'"
